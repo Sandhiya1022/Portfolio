@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandhiya V - Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Color Variables */
+        :root {
+            /* Dark Mode Colors */
+            --dark-bg: #000000;
+            --dark-text: #f0f8ff;
+            --dark-panel-bg: #1a1a1a;
+            --accent-color: #00bfff; /* Light Blue */
+
+            /* Light Mode Colors */
+            --light-bg: #f5f5f5;
+            --light-text: #333333;
+            --light-panel-bg: #ffffff;
+            --light-accent: #194d80; /* Dark Blue */
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Roboto Mono', monospace;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            transition: background-color 0.5s, color 0.5s;
+            overflow: hidden;
+        }
+
+        .light-mode {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+
+        /* Split Screen Container */
+        .split-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Left Panel - Fixed Sidebar */
+        .left-panel {
+            width: 400px;
+            min-width: 300px;
+            background-color: var(--dark-panel-bg);
+            color: var(--dark-text);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            position: relative;
+        }
+
+        .light-mode .left-panel {
+            background-color: var(--light-panel-bg);
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .left-panel .profile-image img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+            animation: pulse-glow 2s infinite alternate;
+            margin-bottom: 1rem;
+        }
+        
+        .light-mode .left-panel .profile-image img {
+            border-color: var(--light-accent);
+            box-shadow: 0 0 10px rgba(0, 51, 102, 0.5);
+            animation-name: light-pulse-glow;
+        }
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 10px var(--accent-color); }
+            to { box-shadow: 0 0 20px var(--accent-color), 0 0 30px var(--accent-color); }
+        }
+
+        @keyframes light-pulse-glow {
+            from { box-shadow: 0 0 10px var(--light-accent); }
+            to { box-shadow: 0 0 20px var(--light-accent), 0 0 30px var(--light-accent); }
+        }
+
+        .left-panel h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+        }
+        
+        .light-mode .left-panel h1 {
+            color: var(--light-accent);
+            text-shadow: none;
+        }
+
+        .left-panel p {
+            font-size: 1rem;
+            color: var(--dark-text);
+        }
+        
+        .light-mode .left-panel p {
+            color: var(--light-text);
+        }
+
+        .left-panel .social-links {
+            display: flex;
+            flex-direction: column; /* Stacks links vertically */
+            gap: 1rem;
+        }
+        
+        .left-panel .social-links a {
+            color: var(--dark-text);
+            font-size: 1.0rem; /* Changed font size for the text */
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem; /* Space between icon and text */
+        }
+
+        .left-panel .social-links a i {
+            font-size: 1.5rem; /* Keeps the icon size larger */
+        }
+        
+        .light-mode .left-panel .social-links a {
+            color: var(--light-text);
+        }
+        
+        .left-panel .social-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .light-mode .left-panel .social-links a:hover {
+            color: var(--light-accent);
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-text);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .light-mode .download-btn {
+            background-color: #ADD8E6; /* Light Blue */
+            color: var(--light-text);
+        }
+
+        .download-btn:hover {
+            filter: brightness(1.2);
+        }
+
+        /* Right Panel - Scrollable Content */
+        .right-panel {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 2rem 5%;
+            scroll-behavior: smooth;
+        }
+
+        .right-panel section {
+            margin-bottom: 5rem;
+        }
+
+        /* Main Titles */
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--accent-color);
+        }
+        
+        .light-mode h2 {
+            color: var(--light-accent);
+        }
+
+        h2::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .light-mode h2::after {
+            background-color: var(--light-accent);
+        }
+        
+        /* Subtitles */
+        .card h3 {
+            color: var(--accent-color);
+        }
+        
+        .light-mode .card h3 {
+            color: var(--light-accent);
+        }
+        
+        /* Card Containers */
+        .card-container {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .card {
+            background-color: var(--dark-panel-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .light-mode .card {
+            background-color: var(--light-panel-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hover effect for all cards */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 20px var(--accent-color);
+        }
+        
+        .light-mode .card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), 0 0 20px var(--light-accent);
+        }
+        
+        /* Skills */
+        #skills ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        #skills li {
+            background-color: var(--dark-panel-bg);
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, background-color 0.3s, border 0.3s, color 0.3s;
+            border: 1px solid transparent; /* Add a transparent border for a smooth transition */
+        }
+        
+        .light-mode #skills li {
+            background-color: var(--light-panel-bg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* New subtle hover effect for skills */
+        #skills li:hover {
+            transform: translateY(-8px);
+            background-color: #2b2b2b; /* A slightly lighter shade of the panel background */
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color); /* Change text to accent color */
+        }
+        
+        .light-mode #skills li:hover {
+            background-color: #e0e0e0; /* A slightly darker shade of the light background */
+            border-color: var(--light-accent);
+            color: var(--light-accent);
+        }
+        
+        /* Internship Section Specific Styles */
+        .internship-item {
+            margin-bottom: 2rem;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .light-mode .internship-item {
+            border-left: 3px solid var(--light-accent);
+        }
+
+        .internship-item h3 {
+            margin: 0;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .light-mode .internship-item h3 {
+            color: var(--light-accent);
+        }
+
+        .internship-item .duration {
+            font-style: italic;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .internship-item ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+        }
+        
+        .internship-item li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Certifications Section Specific Styles */
+        /* Updated Certifications Section */
+        #certifications {
+            background-color: var(--dark-panel-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .light-mode #certifications {
+            background-color: var(--light-panel-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hover effect for certifications box */
+        #certifications:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 20px var(--accent-color);
+        }
+
+        .light-mode #certifications:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2), 0 0 20px var(--light-accent);
+        }
+
+        .certification-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .certification-item h3 {
+            margin: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            display: inline;
+        }
+        
+        .light-mode .certification-item h3 {
+            color: var(--light-accent);
+        }
+
+        .certification-item .year {
+            font-style: italic;
+            color: #888;
+        }
+
+        /* Contact Form */
+        #contact-form {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #contact-form input,
+        #contact-form textarea {
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent-color);
+            background-color: transparent;
+            color: var(--dark-text);
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        .light-mode #contact-form input,
+        .light-mode #contact-form textarea {
+            border: 1px solid var(--light-accent);
+            background-color: var(--light-panel-bg);
+            color: var(--light-text);
+        }
+
+        #contact-form button {
+            background-color: var(--accent-color);
+            color: var(--dark-text);
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .light-mode #contact-form button {
+            background-color: var(--light-accent);
+            color: var(--light-text);
+        }
+
+        #contact-form button:hover {
+            filter: brightness(1.2);
+        }
+
+        /* Background Animation */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+            transition: opacity 0.5s;
+        }
+
+        /* Theme Toggle Button */
+        #theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--dark-panel-bg);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+        
+        .light-mode #theme-toggle {
+            background-color: var(--light-panel-bg);
+            color: var(--light-accent);
+            border-color: var(--light-accent);
+        }
+
+        #theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .split-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .left-panel {
+                width: 100%;
+                min-width: auto;
+                height: auto;
+                padding-bottom: 1rem;
+            }
+            .right-panel {
+                overflow-y: visible;
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="split-container">
+        <div class="left-panel">
+            <div class="profile-image">
+                <img src="Sann pic.jpg" alt="Sandhiya V">
+            </div>
+            <h1>Sandhiya V</h1>
+            <p>Aspiring SOC Analyst & Cybersecurity Student</p>
+            
+            <div class="social-links">
+                <a href="https://github.com/Sandhiya1022" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://linkedin.com/in/sandhiya228/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+            </div>
+            
+            <a href="Sandhiya resume.pdf" download="[Your Name]_SOC_Resume.pdf" class="download-btn">Download Resume</a>
+        </div>
+
+        <div class="right-panel">
+            <section id="about">
+                <h2>About Me</h2>
+                <p>
+                    Motivated Cybersecurity student currently pursuing B.E. CSE Cyber Security), with a growing interest and foundational knowledge in 
+network security and cybersecurity operations. Looking for an entry-level SOC Analyst role where I can apply my understanding of 
+security tools and concepts, support the team in protecting systems, and grow my practical knowledge. 
+                </p>
+            </section>
+
+            <section id="skills">
+                <h2>SOC Analyst Skills</h2>
+                <ul id="skills-list">
+                    <li>SIEM Tools: Splunk, ELK Stack (Elasticsearch, Logstash, Kibana)</li>
+                    <li>Threat Intelligence: MISP, VirusTotal</li>
+                    <li>Network Security: Wireshark, Nmap, Snort</li>
+                    <li>Incident Response: TheHive, Volatility</li>
+                    <li>Vulnerability Scanning: Nessus, OpenVAS</li>
+                    <li>Scripting: Python, Bash, PowerShell</li>
+                    <li>OS: Linux (Kali), Windows Server</li>
+                    </ul>
+            </section>
+            
+            <section id="internship">
+                <h2>Internship Experience</h2>
+                <div class="internship-item">
+                    <h3>Cybersecurity Intern</h3>
+                    <p class="company-name">Hackup Technology, Coimbatore</p>
+                    <p class="duration">12 June 2025 to 11 July 2025</p>
+                    <ul>
+                        <li>Learned and applied core cybersecurity principles in real-world environments.</li>
+                        <li>Conducted basic vulnerability scans and system assessments using tools like Nmap and Wireshark.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="certifications">
+                <h2>Certifications</h2>
+                <div class="certification-item">
+                    <h3>Cybersecurity Internship Certificate</h3>
+                    <p class="year">Year: 2025</p>
+                </div>
+                <div class="certification-item">
+                    <h3>Cloud Computing – NPTEL Online Certification</h3>
+                    <p class="year">Year: 2024</p>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Featured Projects</h2>
+                <div class="card-container">
+                    <div class="card">
+                        <h3>Log Analysis & Threat Hunting</h3>
+                        <p>Simulated a real-world attack scenario using virtual machines. I analyzed system logs and network traffic with Splunk and Wireshark to identify malicious activity and trace the attacker's steps. I then created dashboards to visualize the attack chain.</p>
+                        <a href="https://github.com/your-github/threat-hunting-project" target="_blank">View Project</a>
+                    </div>
+                    <div class="card">
+                        <h3>Incident Response Playbook</h3>
+                        <p>Developed a comprehensive playbook for a simulated phishing incident. The playbook outlines detection, containment, eradication, and recovery procedures, demonstrating a methodical approach to incident handling.</p>
+                        <a href="https://github.com/your-github/ir-playbook" target="_blank">View Project</a>
+                    </div>
+                    <div class="card">
+                        <h3>Security Dashboard Automation</h3>
+                        <p>Created a Python script that pulls threat intelligence data from open-source APIs and automatically generates a report or updates a dashboard, demonstrating skills in automation and API integration.</p>
+                        <a href="https://github.com/your-github/api-dashboard" target="_blank">View Project</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Contact Me</h2>
+                <form id="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </section>
+
+            <footer>
+                <p>&copy; 2025 Sandhiya V. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    
+    <button id="theme-toggle">
+        <i class="fas fa-sun"></i>
+    </button>
+    
+    <canvas id="network-canvas"></canvas>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+            updateNetworkColors();
+        });
+
+        // Simple form submission handler
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your message! This is a demo. A real form requires a backend.');
+            contactForm.reset();
+        });
+
+        // Network Grid Animation
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 100;
+        const particleSpeed = 0.5;
+        const lineDistance = 100;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * particleSpeed,
+                    vy: (Math.random() - 0.5) * particleSpeed,
+                    radius: Math.random() * 2 + 1,
+                });
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function updateNetworkColors() {
+            const lightModeActive = body.classList.contains('light-mode');
+            ctx.fillStyle = lightModeActive ? '#000000' : '#00bfff';
+            ctx.strokeStyle = lightModeActive ? '#000000' : '#00bfff';
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            updateNetworkColors();
+
+            for (let i = 0; i < particles.length; i++) {
+                const p1 = particles[i];
+                p1.x += p1.vx;
+                p1.y += p1.vy;
+
+                // Bounce off walls
+                if (p1.x < 0 || p1.x > canvas.width) p1.vx *= -1;
+                if (p1.y < 0 || p1.y > canvas.height) p1.vy *= -1;
+
+                // Draw particles
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Draw lines to nearby particles
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.sqrt(Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2));
+
+                    if (dist < lineDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.lineWidth = 1 - (dist / lineDistance);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+</body>
+</html>
